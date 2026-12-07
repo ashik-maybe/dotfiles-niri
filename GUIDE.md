@@ -126,9 +126,10 @@ niri is a **scrollable tiling** compositor (windows are arranged in columns).
 ## 5. Config files (what to edit)
 
 ### Repo-managed (stowed)
-- `~/.config/niri/config.kdl` — niri config (keybinds, input, outputs, startup)
+- `~/.config/niri/config.kdl` — niri config (keybinds, input, outputs, startup, cursor)
 - `~/.config/noctalia/config.toml` — minimal Noctalia baseline
 - `~/.config/luciole/config.toml` — Luciole baseline
+- `~/.icons/Posy_Cursor/` — cursor theme (Posy's Cursor)
 
 ### Not stowed (system)
 - `system/noctalia-greeter/greeter.toml` -> deploy to `/var/lib/noctalia-greeter/greeter.toml`

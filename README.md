@@ -8,6 +8,7 @@ Fedora dotfiles for a cohesive **niri + Noctalia** desktop (stow-managed).
 - `.config/noctalia/config.toml`
 - `.config/luciole/config.toml`
 - `.fonts/Inter/` (UI), `.fonts/IntoneMonoNerdFont/` (terminal)
+- `.icons/Posy_Cursor/` (cursor theme)
 
 `system/`, `README.md`, `.git*` are ignored by `.stow-local-ignore`.
 
@@ -92,6 +93,6 @@ After theming in Noctalia, sync greeter appearance: `noctalia msg greeter-sync`.
 ## Layout
 
 ```text
-.config/{niri,noctalia,luciole}/   .fonts/{Inter,IntoneMonoNerdFont}/
+.config/{niri,noctalia,luciole}/   .fonts/{Inter,IntoneMonoNerdFont}/   .icons/Posy_Cursor/
 system/{noctalia-greeter/greetd config,setup-greeter.sh}
 ```

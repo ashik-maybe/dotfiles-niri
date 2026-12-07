@@ -300,12 +300,20 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // screenshot-path null
 
 // Environment variables (keep minimal). Do NOT set DISPLAY.
-// environment {
-//     // VM-only workaround (virtio-gpu without 3D accel): LIBGL_ALWAYS_SOFTWARE "1"
-//     QT_QPA_PLATFORM "wayland"
-//     MOZ_ENABLE_WAYLAND "1"
-//     ELECTRON_OZONE_PLATFORM_HINT "auto"
-// }
+environment {
+    XCURSOR_THEME "Posy_Cursor"
+    XCURSOR_SIZE "32"
+    // VM-only workaround (virtio-gpu without 3D accel): LIBGL_ALWAYS_SOFTWARE "1"
+    // QT_QPA_PLATFORM "wayland"
+    // MOZ_ENABLE_WAYLAND "1"
+    // ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
+
+// Cursor theme (vendored in .icons/, stowed to ~/.icons).
+cursor {
+    xcursor-theme "Posy_Cursor"
+    xcursor-size 32
+}
 
 // Animation settings.
 // The wiki explains how to configure individual animations:
