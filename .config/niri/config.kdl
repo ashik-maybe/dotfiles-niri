@@ -297,11 +297,13 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // screenshot-path null
 
 // Environment variables (keep minimal). Do NOT set DISPLAY.
-// environment {
-//     QT_QPA_PLATFORM "wayland"
-//     MOZ_ENABLE_WAYLAND "1"
-//     ELECTRON_OZONE_PLATFORM_HINT "auto"
-// }
+environment {
+    // Needed for VM/llvmpipe software rendering (virtio-gpu without virgl).
+    LIBGL_ALWAYS_SOFTWARE "1"
+    // QT_QPA_PLATFORM "wayland"
+    // MOZ_ENABLE_WAYLAND "1"
+    // ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
 
 // Animation settings.
 // The wiki explains how to configure individual animations:
