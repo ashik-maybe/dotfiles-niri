@@ -152,6 +152,7 @@ noctalia msg greeter-sync
 - **Beginner-friendly defaults:** app window buttons (CSD) are enabled, with familiar shortcuts (`Alt+F4`, `Super+L`, `Super+E`).
 - **Laptop defaults:** touchpad tap, natural scroll, and disable-while-typing (`dwt`) are enabled.
 - **Cursor:** Posy's Cursor is configured (size `32`). For HiDPI, change both `cursor.xcursor-size` and `XCURSOR_SIZE` in `~/.config/niri/config.kdl` (e.g. `48`), then run `niri msg action load-config-file`.
+- **Low-resource mode:** niri animations are disabled and Noctalia backdrop is disabled by default. Re-enable in `~/.config/niri/config.kdl` (`animations`) and `~/.config/noctalia/config.toml` (`[backdrop].enabled`).
 - **Noctalia GUI state:** runtime GUI overrides live in `~/.local/state/noctalia/settings.toml` (not tracked).
 - **Greeter font note:** `~/.fonts` may not be visible to the greeter user. Install Inter system-wide or sync after selecting a system font.
 - **VMs:** virtio-gpu needs 3D acceleration (virgl) + SPICE GL, or niri may show a black screen.

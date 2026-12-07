@@ -319,8 +319,8 @@ cursor {
 // The wiki explains how to configure individual animations:
 // https://niri-wm.github.io/niri/Configuration:-Animations
 animations {
-    // Uncomment to turn off all animations.
-    // off
+    // Low-resource mode: disable animations for smoother/leaner performance.
+    off
 
     // Slow down all animations by this factor. Values below 1 speed them up instead.
     // slowdown 3.0
@@ -379,8 +379,8 @@ window-rule {
     default-window-height { fixed 920; }
 }
 
-// Noctalia blurred overview wallpaper (Option 1).
-// Requires Noctalia [backdrop] enabled=true (see .config/noctalia/config.toml).
+// Noctalia backdrop layer rule (Option 1). Harmless when backdrop is disabled.
+// Enable Noctalia [backdrop].enabled=true to use blurred overview wallpaper.
 layer-rule {
     match namespace="^noctalia-backdrop"
     place-within-backdrop true
