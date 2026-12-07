@@ -6,6 +6,7 @@
 
 # Docs / non-home files
 ^/README.*$
+^/GUIDE.*$
 ^/LICENSE.*$
 ^/COPYING.*$
 
