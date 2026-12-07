@@ -376,7 +376,7 @@ layer-rule {
 
 // Optional blur (niri >= 26.04). Uncomment after verifying on your niri version.
 /-layer-rule {
-    match namespace="^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd)$"
+    match namespace=r#"^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd)$"#
     background-effect {
         xray false
         // blur false
@@ -451,7 +451,8 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
 
     // Some laptops have a key for toggling the touchpad.
-    XF86TouchpadToggle repeat=false { toggle-touchpad; }
+    // (Commented for niri 26.04 compatibility if action is unavailable.)
+    // XF86TouchpadToggle repeat=false { toggle-touchpad; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
@@ -459,9 +460,10 @@ binds {
     //
     // This is a release bind.
     // Press and release Mod by itself to trigger it.
-    Mod {
-        release { toggle-overview; }
-    }
+    // (Disabled for niri 26.04 compatibility; enable if your version supports Mod release binds.)
+    // Mod {
+    //     release { toggle-overview; }
+    // }
 
     // You can also bind both press and release actions like so.
     // If the press action fires, the release action
@@ -544,10 +546,11 @@ binds {
     // ...
 
     // Move a column to a new workspace inserted right below or above the current one.
-    Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
-    Mod+Ctrl+Shift+Page_Up   { move-column-to-new-workspace-above; }
-    Mod+Ctrl+Shift+U         { move-column-to-new-workspace-below; }
-    Mod+Ctrl+Shift+I         { move-column-to-new-workspace-above; }
+    // niri 26.04 may not support this action; uncomment if your version does.
+    // Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
+    // Mod+Ctrl+Shift+Page_Up   { move-column-to-new-workspace-above; }
+    // Mod+Ctrl+Shift+U         { move-column-to-new-workspace-below; }
+    // Mod+Ctrl+Shift+I         { move-column-to-new-workspace-above; }
 
     // Move the whole workspace up or down in the workspace list.
     // Useful to put workspaces together to switch back and forth with one bind.
