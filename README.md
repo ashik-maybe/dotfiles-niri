@@ -35,12 +35,25 @@ sudo dnf install -y \
 
 > `xwayland-satellite` is required for X11 apps. niri (>= 25.08) auto-integrates it; do not spawn it manually.
 
+### Terra repo (for Ghostty / Noctalia Greeter)
+
+```bash
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+```
+
 ### Ghostty terminal
 
 ```bash
-sudo dnf copr enable scottames/ghostty
 sudo dnf install -y ghostty
 ```
+
+### Noctalia Greeter (greetd login screen)
+
+```bash
+sudo dnf install -y greetd noctalia-greeter
+```
+
+After installing, ensure greetd is configured to run `noctalia-greeter-session`.
 
 ### Optional / recommended
 
@@ -54,10 +67,6 @@ sudo dnf install -y gnome-keyring
 # brightness/audio helpers (usually already present depending on spin)
 sudo dnf install -y brightnessctl playerctl
 ```
-
-### Noctalia Greeter (greetd login screen)
-
-Install `greetd` + `noctalia-greeter` for your Fedora release (Fedora 44+ is documented by Noctalia via Terra; see Noctalia Greeter docs for the current source). After installing, ensure greetd is configured to run `noctalia-greeter-session`.
 
 ## 2) Clone and stow
 
