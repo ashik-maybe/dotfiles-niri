@@ -150,6 +150,14 @@ Then edit the `output` block in `~/.config/niri/config.kdl`.
 ### Keyboard layout
 Edit `input.keyboard.xkb` in `~/.config/niri/config.kdl` (layout/variant/options).
 
+### Cursor size (HiDPI)
+Default is `32`. If the cursor looks small, set both values in `~/.config/niri/config.kdl`:
+
+- `cursor { xcursor-size 48; }` (or `64`)
+- `environment { XCURSOR_SIZE "48"; }`
+
+Then reload: `niri msg action load-config-file`.
+
 ### Change keybinds
 Edit `binds { ... }` in `~/.config/niri/config.kdl`. Validate after changes:
 

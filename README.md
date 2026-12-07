@@ -85,6 +85,7 @@ After theming in Noctalia, sync greeter appearance: `noctalia msg greeter-sync`.
 
 - **Host-agnostic:** set per-machine `output`/`xkb` in `~/.config/niri/config.kdl` (`niri msg outputs`).
 - **Laptop defaults:** touchpad `tap`, `natural-scroll`, and `dwt` enabled (tune in `config.kdl`).
+- **Cursor:** Posy's Cursor is set (size `32`). If it looks small on HiDPI, change both `cursor.xcursor-size` and `XCURSOR_SIZE` in `~/.config/niri/config.kdl` to `48` (or `64`), then run `niri msg action load-config-file`.
 - **Noctalia state:** GUI overrides live in `~/.local/state/noctalia/settings.toml` (not tracked).
 - **Greeter font:** `~/.fonts` may not be visible to greeter; install Inter system-wide or sync after selecting a system font.
 - **VMs:** virtio-gpu needs 3D accel (virgl) + SPICE GL, or niri may show a black screen.
