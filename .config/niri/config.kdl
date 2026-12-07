@@ -424,8 +424,8 @@ binds {
     // Noctalia shell controls (cohesive desktop).
     Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+S hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
-    Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "noctalia msg panel-toggle clipboard"; }
-    Mod+Escape hotkey-overlay-title="Session menu" { spawn-sh "noctalia msg panel-toggle session"; }
+    Mod+Alt+V hotkey-overlay-title="Clipboard history" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+Alt+Escape hotkey-overlay-title="Session menu" { spawn-sh "noctalia msg panel-toggle session"; }
     Mod+Shift+Comma hotkey-overlay-title="Settings" { spawn-sh "noctalia msg settings-toggle"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
