@@ -8,6 +8,8 @@
 # UI font (vendored in dotfiles .fonts/, stowed to ~/.fonts/).
 # Run: fc-cache -f ~/.fonts
 font_family = "Inter"
+# 12-hour clock (GNOME-familiar).
+time_format = "{:%I:%M %p}"
 
 [backdrop]
 # Low-resource mode: disabled to reduce shell/compositor work.
