@@ -1,0 +1,18 @@
+# VCS / repo metadata
+^/\.git$
+^/\.gitignore$
+^/\.gitattributes$
+^/\.stow-local-ignore$
+
+# Docs / non-home files
+^/README.*$
+^/LICENSE.*$
+^/COPYING.*$
+
+# System-deploy template (NOT a $HOME path)
+^/system$
+
+# Editor/backup noise
+.+~
+\#.*\#
+\.#.+

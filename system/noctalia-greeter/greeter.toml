@@ -1,0 +1,75 @@
+# Noctalia Greeter config (reference template).
+# Deploy target (system path, NOT stowed):
+#   /var/lib/noctalia-greeter/greeter.toml
+#
+# Install example (run from repo root after cloning):
+#   sudo noctalia-greeter-apply-appearance --setup-system
+#   GREETER_USER="$(sudo noctalia-greeter-apply-appearance --print-greeter-user)"
+#   sudo install -m 0644 -o "$GREETER_USER" -g "$(id -gn "$GREETER_USER")" \
+#     system/noctalia-greeter/greeter.toml /var/lib/noctalia-greeter/greeter.toml
+#
+# Notes:
+# - greeter.toml wins over sync.toml for the same key.
+# - Sync (from Noctalia shell) updates sync.toml, not this file.
+
+[session]
+# Desktop session name shown by greeter. Verify with: noctalia-greeter sessions
+default = "niri"
+
+# [user]
+# default = "your-login-name"   # optional; exact /etc/passwd name
+
+[appearance]
+# Use "Noctalia" for a self-contained baseline, or "Synced" after Noctalia Sync.
+scheme = "Noctalia"
+password_style = "default"          # "default" | "random"
+hide_logo = true
+power_buttons_position = "bottom-right"
+scheme_selector_position = "top-right"
+# theme_mode = "dark"
+# corner_radius_scale = 1.0
+# font_family = "0xProto Nerd Font Propo"  # system-visible font recommended
+
+# Optional declarative wallpaper (Sync can also provide this):
+# [appearance.wallpaper]
+# path = "/var/lib/noctalia-greeter/wallpaper.webp"
+# fill_mode = "crop"   # center|crop|fit|stretch|repeat|span
+# fill_color = "#070722"
+# blur = 0.0
+# tint = 0.0
+
+[clock]
+enabled = true
+position = "above-panel"
+time_format = "{:%H:%M}"
+date_format = "%A, %x"
+time_font_size = 48
+date_font_size = 14
+
+[output]
+use_synced_settings = true
+# name = "eDP-1"          # pin output if needed (per machine)
+# layout = "eDP-1:0,0"
+# scales = "eDP-1:1"
+# transforms = "eDP-1:normal"
+
+[idle]
+timeout = 300  # seconds; 0 disables
+
+[cursor]
+theme = "Adwaita"
+size = 24
+
+[pointer]
+accel_profile = "flat"
+# accel_speed = 0.0
+
+[keyboard]
+layout = "us"
+# variant = ""
+# options = ""
+numlock = true
+
+[auth]
+allow_empty_password = false
+request_timeout = 60

@@ -1,0 +1,21 @@
+# Curated Noctalia baseline for niri on Fedora.
+# This file is stow-managed (repo -> ~/.config/noctalia/config.toml).
+# GUI/runtime overrides live in ~/.local/state/noctalia/settings.toml and win on conflicts.
+# Keep this minimal; tune most preferences in the Noctalia GUI.
+
+[shell]
+# UI font (vendored in dotfiles .fonts/, stowed to ~/.fonts/).
+# Run: fc-cache -f ~/.fonts
+font_family = "0xProto Nerd Font Propo"
+
+[backdrop]
+# Required for niri blurred overview wallpaper (Option 1).
+# niri side must have: layer-rule { match namespace="^noctalia-backdrop"; place-within-backdrop true; }
+enabled = true
+# blur_intensity = 0.5
+# tint_intensity = 0.3
+
+[wallpaper]
+enabled = true
+# directory = ""        # default: XDG Pictures; set per machine in GUI
+# fill_mode = "crop"
