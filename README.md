@@ -4,6 +4,14 @@ A clean, host-agnostic dotfiles setup for a cohesive **niri** (Wayland composito
 
 > **New to this setup?** Start here for install, then read [`GUIDE.md`](./GUIDE.md) for keybinds, daily usage, and troubleshooting.
 
+## First 30 seconds
+
+- `Super + Space` — open app launcher
+- `Super + E` — open files
+- `Alt + F4` — close window
+- `Super + L` — lock screen
+- `Super + Shift + /` — show keybind help
+
 ## What this includes
 
 - **niri** config (tiling workflow, keybinds, laptop-friendly input defaults)
