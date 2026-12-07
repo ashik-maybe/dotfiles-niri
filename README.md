@@ -166,12 +166,24 @@ noctalia msg greeter-sync
 
 (or use Settings -> Security -> Noctalia Greeter -> Sync Now). Sync writes to `sync.toml`; `greeter.toml` remains the admin baseline.
 
+## First boot checklist
+
+- [ ] Run `niri validate` (config parses).
+- [ ] Set monitor layout in `~/.config/niri/config.kdl` (`niri msg outputs`).
+- [ ] Set keyboard layout (`input.keyboard.xkb`) if not US.
+- [ ] Confirm audio (PipeWire/WirePlumber), brightness, and network work.
+- [ ] Confirm polkit/auth prompts work (install a polkit agent if needed).
+- [ ] Open Noctalia settings (`Mod+Shift+Comma`) and tune as desired.
+- [ ] If using greeter, deploy template and run Greeter Sync after theming.
+
 ## Notes / customization
 
 - **Machine-specific:** edit `~/.config/niri/config.kdl` output/xkb sections for your hardware (`niri msg outputs`).
 - **Noctalia state:** GUI overrides are stored in `~/.local/state/noctalia/settings.toml` (not tracked). If a repo setting seems ignored, check that file.
 - **Greeter font cohesion:** `~/.fonts` may not be visible to the greeter user. For login-screen font cohesion, install the UI font system-wide (e.g. `/usr/local/share/fonts`) or use Sync after selecting a system font.
 - **No manual xwayland-satellite spawn:** niri handles it automatically.
+- **VMs:** niri needs working GPU acceleration. For QEMU/libvirt virtio-gpu, enable 3D acceleration (virgl) + SPICE GL; without it niri may start with no usable output (black screen).
+- **Update:** `git pull && stow -R .` (restow after repo changes).
 
 ## Repo layout
 

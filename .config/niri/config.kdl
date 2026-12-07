@@ -277,6 +277,9 @@ layout {
 // Noctalia shell owns bar/launcher/notifications/lock/wallpaper/OSD/session menu.
 spawn-at-startup "noctalia"
 
+// Optional: polkit agent (enable if you need auth prompts and Noctalia agent is not used).
+// spawn-at-startup "/usr/libexec/lxqt-policykit-agent"
+
 // No manual xwayland-satellite spawn (niri >=25.08 handles it automatically).
 
 hotkey-overlay {

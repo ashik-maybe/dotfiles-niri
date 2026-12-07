@@ -2,6 +2,7 @@
 # This file is stow-managed (repo -> ~/.config/noctalia/config.toml).
 # GUI/runtime overrides live in ~/.local/state/noctalia/settings.toml and win on conflicts.
 # Keep this minimal; tune most preferences in the Noctalia GUI.
+# After theming, sync greeter appearance: `noctalia msg greeter-sync` (if using greeter).
 
 [shell]
 # UI font (vendored in dotfiles .fonts/, stowed to ~/.fonts/).

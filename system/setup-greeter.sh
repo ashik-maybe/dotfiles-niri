@@ -13,6 +13,11 @@ if [[ ! -f "$TEMPLATE" ]]; then
   exit 1
 fi
 
+if ! command -v noctalia-greeter-apply-appearance >/dev/null 2>&1; then
+  echo "noctalia-greeter-apply-appearance not found. Install noctalia-greeter first." >&2
+  exit 1
+fi
+
 echo "Initializing greeter state..."
 sudo noctalia-greeter-apply-appearance --setup-system
 
