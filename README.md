@@ -19,7 +19,6 @@ A clean, host-agnostic dotfiles setup for a cohesive **niri** (Wayland composito
 - **Luciole** baseline config (file manager)
 - **Fonts:** Inter (UI) + IntoneMono Nerd Font (terminal)
 - **Cursor:** Posy's Cursor (vendored)
-- **Greeter:** Noctalia greeter templates/scripts (system deploy, not stowed)
 
 ## Repository layout
 
@@ -34,10 +33,6 @@ A clean, host-agnostic dotfiles setup for a cohesive **niri** (Wayland composito
 │   └── IntoneMonoNerdFont/
 ├── .icons/
 │   └── Posy_Cursor/
-├── system/
-│   ├── greetd/config.toml
-│   ├── noctalia-greeter/greeter.toml
-│   └── setup-greeter.sh
 ├── GUIDE.md
 └── README.md
 ```
@@ -50,16 +45,16 @@ A clean, host-agnostic dotfiles setup for a cohesive **niri** (Wayland composito
 sudo dnf install -y niri noctalia xwayland-satellite xdg-desktop-portal-gtk xdg-desktop-portal-gnome stow git
 ```
 
-### Terra repo (for Ghostty / Luciole / Noctalia greeter)
+### Terra repo (for Ghostty / Luciole)
 
 ```bash
 sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 ```
 
-### Apps + greeter
+### Apps
 
 ```bash
-sudo dnf install -y ghostty luciole-nightly greetd noctalia-greeter
+sudo dnf install -y ghostty luciole-nightly
 ```
 
 ### Optional (recommended)
@@ -117,42 +112,9 @@ niri msg outputs
 noctalia msg --help
 ```
 
-## 5. Noctalia greeter (optional, system config)
+## 5. Display manager / login
 
-The greeter config is stored in this repo as a template and must be deployed to the system path:
-
-- Template: `system/noctalia-greeter/greeter.toml`
-- Target: `/var/lib/noctalia-greeter/greeter.toml`
-
-Deploy with the helper script:
-
-```bash
-./system/setup-greeter.sh
-```
-
-Then configure greetd (`/etc/greetd/config.toml`; reference: `system/greetd/config.toml`):
-
-```toml
-[default_session]
-command = "/usr/bin/noctalia-greeter-session"
-user = "greetd" # use the actual greeter user
-```
-
-### Make it the default display manager
-
-Run this from a TTY (text console): press `Ctrl+Alt+F3`, log in, then run:
-
-```bash
-sudo systemctl disable gdm      # or sddm/lightdm if used
-sudo systemctl enable greetd
-sudo systemctl reboot
-```
-
-After logging in and theming Noctalia, sync greeter appearance:
-
-```bash
-noctalia msg greeter-sync
-```
+Use the stock display manager provided by your Fedora install (Fedora Sway Spin ships with SDDM). Select the **Niri** session at login.
 
 ## Notes
 
@@ -162,7 +124,6 @@ noctalia msg greeter-sync
 - **Cursor:** Posy's Cursor is configured (size `32`). For HiDPI, change both `cursor.xcursor-size` and `XCURSOR_SIZE` in `~/.config/niri/config.kdl` (e.g. `48`), then run `niri msg action load-config-file`.
 - **Low-resource mode:** niri animations are disabled and Noctalia backdrop is disabled by default. Re-enable in `~/.config/niri/config.kdl` (`animations`) and `~/.config/noctalia/config.toml` (`[backdrop].enabled`).
 - **Noctalia GUI state:** runtime GUI overrides live in `~/.local/state/noctalia/settings.toml` (not tracked).
-- **Greeter font note:** `~/.fonts` may not be visible to the greeter user. Install Inter system-wide or sync after selecting a system font.
 - **VMs:** virtio-gpu needs 3D acceleration (virgl) + SPICE GL, or niri may show a black screen.
 - **Updating:** `git pull && stow -R .`
 

@@ -74,11 +74,7 @@ Screenshots save to `~/Pictures/Screenshots/` by default.
 
 ### Wallpaper / appearance
 - Change wallpaper/appearance in Noctalia Settings.
-- If using the greeter, sync look to greeter:
-
-```bash
-noctalia msg greeter-sync
-```
+- Adjust appearance in Noctalia settings as needed.
 
 ### Lock / session
 - Lock: `Super+Alt+L`
@@ -133,9 +129,8 @@ niri is a **scrollable tiling** compositor (windows are arranged in columns).
 - `~/.config/luciole/config.toml` — Luciole baseline
 - `~/.icons/Posy_Cursor/` — cursor theme (Posy's Cursor)
 
-### Not stowed (system)
-- `system/noctalia-greeter/greeter.toml` -> deploy to `/var/lib/noctalia-greeter/greeter.toml`
-- `system/greetd/config.toml` is a reference for `/etc/greetd/config.toml`
+### Login / display manager
+Use the stock display manager provided by your Fedora install (Fedora Sway Spin ships with SDDM). Select the **Niri** session at login.
 
 ### GUI/runtime state (not in repo)
 - `~/.local/state/noctalia/settings.toml` — Noctalia GUI overrides (wins over repo config)
@@ -198,11 +193,8 @@ Noctalia GUI state may override repo config:
 ### Black screen in VM
 niri needs working GPU acceleration. For QEMU/libvirt virtio-gpu, enable 3D acceleration (virgl) + SPICE GL.
 
-### Greeter issues
-```bash
-sudo systemctl status greetd --no-pager
-journalctl -u greetd -b --no-pager | tail -n 120
-```
+### Login session missing
+If the Niri session is not listed, confirm `niri` is installed and reboot after package/install changes.
 
 ## 8. Low-resource mode
 
