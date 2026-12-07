@@ -4,7 +4,7 @@ Fedora dotfiles for a cohesive **niri + Noctalia** desktop.
 
 This repo is designed to be stowed into your home directory:
 
-- stow-managed (to `$HOME`): `.config/niri`, `.config/noctalia`, `.config/luciole`, `.config/ghostty`, `.fonts`
+- stow-managed (to `$HOME`): `.config/niri`, `.config/noctalia`, `.config/luciole`, `.fonts`
 - reference-only (system path, not stowed): `system/noctalia-greeter/greeter.toml`
 
 Noctalia provides the shell UX (bar, launcher, notifications, lock screen, wallpaper/backdrop, OSD, session menu). niri is the compositor.
@@ -14,7 +14,6 @@ Noctalia provides the shell UX (bar, launcher, notifications, lock screen, wallp
 - `~/.config/niri/config.kdl`
 - `~/.config/noctalia/config.toml`
 - `~/.config/luciole/config.toml`
-- `~/.config/ghostty/config`
 - `~/.fonts/Inter/*` (UI font)
 - `~/.fonts/IntoneMonoNerdFont/*` (terminal font)
 
@@ -83,7 +82,7 @@ cd ~
 git clone <YOUR_REPO_URL> dotfiles-niri
 cd ~/dotfiles-niri
 
-mkdir -p ~/.config/niri ~/.config/noctalia ~/.config/luciole ~/.config/ghostty ~/Pictures/Screenshots
+mkdir -p ~/.config/niri ~/.config/noctalia ~/.config/luciole ~/Pictures/Screenshots
 
 # preview links
 stow -n -v .
@@ -106,7 +105,7 @@ Expected family names:
 - UI (Noctalia): `Inter` (variable)
 - Terminal (Ghostty): `IntoneMono Nerd Font`
 
-Ghostty config is stow-managed (`~/.config/ghostty/config`) and sets the terminal font.
+Set Ghostty font to `IntoneMono Nerd Font` in your Ghostty config (managed elsewhere, not in this repo).
 
 ## 4) Start / verify niri + Noctalia
 
@@ -200,7 +199,6 @@ dotfiles-niri/
   .config/niri/config.kdl
   .config/noctalia/config.toml
   .config/luciole/config.toml
-  .config/ghostty/config
   .fonts/Inter/
   .fonts/IntoneMonoNerdFont/
   system/noctalia-greeter/greeter.toml
