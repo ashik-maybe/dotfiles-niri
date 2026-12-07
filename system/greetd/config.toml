@@ -1,0 +1,9 @@
+# /etc/greetd/config.toml (reference snippet)
+# Merge into your existing greetd config; do not blindly overwrite unrelated settings.
+
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/bin/noctalia-greeter-session"
+user = "greeter"

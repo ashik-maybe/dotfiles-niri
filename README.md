@@ -130,7 +130,7 @@ The greeter config is tracked as `system/noctalia-greeter/greeter.toml` but **ca
 
 - `/var/lib/noctalia-greeter/greeter.toml`
 
-Deploy it manually:
+Deploy it manually (or run `./system/setup-greeter.sh`):
 
 ```bash
 sudo noctalia-greeter-apply-appearance --setup-system
@@ -142,7 +142,7 @@ sudo install -m 0644 \
   /var/lib/noctalia-greeter/greeter.toml
 ```
 
-Then make sure `/etc/greetd/config.toml` points to the Noctalia greeter session wrapper:
+Then make sure `/etc/greetd/config.toml` points to the Noctalia greeter session wrapper (reference: `system/greetd/config.toml`):
 
 ```toml
 [default_session]
