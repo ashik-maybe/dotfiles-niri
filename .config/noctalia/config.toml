@@ -7,7 +7,7 @@
 [shell]
 # UI font (vendored in dotfiles .fonts/, stowed to ~/.fonts/).
 # Run: fc-cache -f ~/.fonts
-font_family = "0xProto Nerd Font Propo"
+font_family = "Inter"
 
 [backdrop]
 # Required for niri blurred overview wallpaper (Option 1).

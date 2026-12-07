@@ -14,8 +14,8 @@ Noctalia provides the shell UX (bar, launcher, notifications, lock screen, wallp
 - `~/.config/niri/config.kdl`
 - `~/.config/noctalia/config.toml`
 - `~/.config/luciole/config.toml`
-- `~/.fonts/0xProtoNerdFont/*` (terminal font)
-- `~/.fonts/0xProtoNerdFontPropo/*` (UI font)
+- `~/.fonts/Inter/*` (UI font)
+- `~/.fonts/IntoneMonoNerdFont/*` (terminal font)
 
 `README.md`, `.git*`, and `system/` are intentionally ignored by `.stow-local-ignore`.
 
@@ -93,19 +93,19 @@ stow .
 
 ## 3) Refresh fonts
 
-The 0xProto Nerd Fonts are vendored in `.fonts/` (trimmed: Regular/Bold/Italic only) and stowed to `~/.fonts/`.
+Fonts are vendored in `.fonts/` and stowed to `~/.fonts/`.
 
 ```bash
 fc-cache -f ~/.fonts
-fc-list | rg "0xProto"
+fc-list | rg "Inter|IntoneMono"
 ```
 
-Expected family names (used by config):
+Expected family names:
 
-- UI (Noctalia): `0xProto Nerd Font Propo`
-- Terminal (Ghostty): `0xProto Nerd Font`
+- UI (Noctalia): `Inter` (variable)
+- Terminal (Ghostty): `IntoneMono Nerd Font`
 
-Set Ghostty font to `0xProto Nerd Font` in your Ghostty config (Ghostty config is not managed by this repo).
+Set Ghostty font to `IntoneMono Nerd Font` in your Ghostty config (Ghostty config is not managed by this repo).
 
 ## 4) Start / verify niri + Noctalia
 
@@ -199,7 +199,8 @@ dotfiles-niri/
   .config/niri/config.kdl
   .config/noctalia/config.toml
   .config/luciole/config.toml
-  .fonts/0xProtoNerdFont*/
+  .fonts/Inter/
+  .fonts/IntoneMonoNerdFont/
   system/noctalia-greeter/greeter.toml
   system/greetd/config.toml
   system/setup-greeter.sh
