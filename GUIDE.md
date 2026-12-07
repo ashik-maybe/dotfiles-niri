@@ -204,7 +204,19 @@ sudo systemctl status greetd --no-pager
 journalctl -u greetd -b --no-pager | tail -n 120
 ```
 
-## 8. Advanced tips
+## 8. Low-resource mode
+
+This setup defaults to low resource use:
+- niri animations: disabled (`animations { off; }` in `~/.config/niri/config.kdl`)
+- Noctalia backdrop: disabled (`[backdrop].enabled = false` in `~/.config/noctalia/config.toml`)
+
+To re-enable visuals, toggle those settings and reload:
+
+```bash
+niri msg action load-config-file
+```
+
+## 9. Advanced tips
 
 - Keep machine-specific values (outputs/xkb) local; keep repo host-agnostic.
 - Prefer Noctalia IPC (`noctalia msg ...`) for shell actions in keybinds.

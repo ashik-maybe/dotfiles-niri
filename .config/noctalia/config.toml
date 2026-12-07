@@ -10,9 +10,9 @@
 font_family = "Inter"
 
 [backdrop]
-# Required for niri blurred overview wallpaper (Option 1).
-# niri side must have: layer-rule { match namespace="^noctalia-backdrop"; place-within-backdrop true; }
-enabled = true
+# Low-resource mode: disabled to reduce shell/compositor work.
+# For blurred overview wallpaper (Option 1), set true and keep niri layer-rule.
+enabled = false
 # blur_intensity = 0.5
 # tint_intensity = 0.3
 
