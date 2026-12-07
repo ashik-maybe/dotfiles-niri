@@ -4,7 +4,7 @@ Fedora dotfiles for a cohesive **niri + Noctalia** desktop.
 
 This repo is designed to be stowed into your home directory:
 
-- stow-managed (to `$HOME`): `.config/niri`, `.config/noctalia`, `.config/luciole`, `.fonts`
+- stow-managed (to `$HOME`): `.config/niri`, `.config/noctalia`, `.config/luciole`, `.config/ghostty`, `.fonts`
 - reference-only (system path, not stowed): `system/noctalia-greeter/greeter.toml`
 
 Noctalia provides the shell UX (bar, launcher, notifications, lock screen, wallpaper/backdrop, OSD, session menu). niri is the compositor.
@@ -14,6 +14,7 @@ Noctalia provides the shell UX (bar, launcher, notifications, lock screen, wallp
 - `~/.config/niri/config.kdl`
 - `~/.config/noctalia/config.toml`
 - `~/.config/luciole/config.toml`
+- `~/.config/ghostty/config`
 - `~/.fonts/Inter/*` (UI font)
 - `~/.fonts/IntoneMonoNerdFont/*` (terminal font)
 
@@ -82,7 +83,7 @@ cd ~
 git clone <YOUR_REPO_URL> dotfiles-niri
 cd ~/dotfiles-niri
 
-mkdir -p ~/.config/niri ~/.config/noctalia ~/.config/luciole ~/Pictures/Screenshots
+mkdir -p ~/.config/niri ~/.config/noctalia ~/.config/luciole ~/.config/ghostty ~/Pictures/Screenshots
 
 # preview links
 stow -n -v .
@@ -105,7 +106,7 @@ Expected family names:
 - UI (Noctalia): `Inter` (variable)
 - Terminal (Ghostty): `IntoneMono Nerd Font`
 
-Set Ghostty font to `IntoneMono Nerd Font` in your Ghostty config (Ghostty config is not managed by this repo).
+Ghostty config is stow-managed (`~/.config/ghostty/config`) and sets the terminal font.
 
 ## 4) Start / verify niri + Noctalia
 
@@ -185,7 +186,7 @@ noctalia msg greeter-sync
 
 ## Notes / customization
 
-- **Machine-specific:** edit `~/.config/niri/config.kdl` output/xkb sections for your hardware (`niri msg outputs`).
+- **Host-agnostic by default:** configs avoid machine-specific output/keyboard values. Set per-machine `output`/`xkb` in `~/.config/niri/config.kdl` (`niri msg outputs`).
 - **Noctalia state:** GUI overrides are stored in `~/.local/state/noctalia/settings.toml` (not tracked). If a repo setting seems ignored, check that file.
 - **Greeter font cohesion:** `~/.fonts` may not be visible to the greeter user. For login-screen font cohesion, install the UI font system-wide (e.g. `/usr/local/share/fonts`) or use Sync after selecting a system font.
 - **No manual xwayland-satellite spawn:** niri handles it automatically.
@@ -199,6 +200,7 @@ dotfiles-niri/
   .config/niri/config.kdl
   .config/noctalia/config.toml
   .config/luciole/config.toml
+  .config/ghostty/config
   .fonts/Inter/
   .fonts/IntoneMonoNerdFont/
   system/noctalia-greeter/greeter.toml
