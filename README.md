@@ -4,7 +4,7 @@ Fedora dotfiles for a cohesive **niri + Noctalia** desktop.
 
 This repo is designed to be stowed into your home directory:
 
-- stow-managed (to `$HOME`): `.config/niri`, `.config/noctalia`, `.fonts`
+- stow-managed (to `$HOME`): `.config/niri`, `.config/noctalia`, `.config/luciole`, `.fonts`
 - reference-only (system path, not stowed): `system/noctalia-greeter/greeter.toml`
 
 Noctalia provides the shell UX (bar, launcher, notifications, lock screen, wallpaper/backdrop, OSD, session menu). niri is the compositor.
@@ -13,6 +13,7 @@ Noctalia provides the shell UX (bar, launcher, notifications, lock screen, wallp
 
 - `~/.config/niri/config.kdl`
 - `~/.config/noctalia/config.toml`
+- `~/.config/luciole/config.toml`
 - `~/.fonts/0xProtoNerdFont/*` (terminal font)
 - `~/.fonts/0xProtoNerdFontPropo/*` (UI font)
 
@@ -47,6 +48,12 @@ sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/t
 sudo dnf install -y ghostty
 ```
 
+### Luciole file manager (Noctalia ecosystem)
+
+```bash
+sudo dnf install -y luciole-nightly
+```
+
 ### Noctalia Greeter (greetd login screen)
 
 ```bash
@@ -75,7 +82,7 @@ cd ~
 git clone <YOUR_REPO_URL> dotfiles-niri
 cd ~/dotfiles-niri
 
-mkdir -p ~/.config/niri ~/.config/noctalia ~/Pictures/Screenshots
+mkdir -p ~/.config/niri ~/.config/noctalia ~/.config/luciole ~/Pictures/Screenshots
 
 # preview links
 stow -n -v .
@@ -191,8 +198,11 @@ noctalia msg greeter-sync
 dotfiles-niri/
   .config/niri/config.kdl
   .config/noctalia/config.toml
+  .config/luciole/config.toml
   .fonts/0xProtoNerdFont*/
   system/noctalia-greeter/greeter.toml
+  system/greetd/config.toml
+  system/setup-greeter.sh
   .stow-local-ignore
   .gitignore
   README.md
