@@ -30,12 +30,14 @@ If you need a text console (TTY): `Ctrl+Alt+F3` (log in, run commands), then `Ct
 | Keys | Action |
 |---|---|
 | `Mod+T` | Open terminal (Ghostty) |
+| `Mod+E` | Open file manager (Luciole) |
 | `Mod+Space` or `Mod+D` | Launcher |
 | `Mod+S` | Control Center |
 | `Mod+Alt+V` | Clipboard history |
 | `Mod+Alt+Escape` | Session menu |
 | `Mod+Shift+,` | Noctalia settings |
-| `Super+Alt+L` | Lock screen |
+| `Super+L` (or `Super+Alt+L`) | Lock screen |
+| `Alt+F4` | Close window |
 | `Mod+Shift+/` | Show keybind help overlay |
 
 ### Media / hardware keys

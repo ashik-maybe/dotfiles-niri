@@ -93,7 +93,7 @@ fc-list | rg "Inter|IntoneMono"
 ```
 
 - **UI font (Noctalia):** `Inter`
-- **Terminal font (Ghostty):** `IntoneMono Nerd Font` (set this in your Ghostty config; Ghostty config is managed elsewhere)
+- **Terminal font (Ghostty):** `IntoneMono Nerd Font` (set in Ghostty config)
 
 ## 4. Verify the niri session
 
@@ -149,6 +149,7 @@ noctalia msg greeter-sync
 ## Notes
 
 - **Host-agnostic by design:** monitor (`output`) and keyboard (`xkb`) settings are intentionally left per-machine. Use `niri msg outputs` to configure displays.
+- **Beginner-friendly defaults:** app window buttons (CSD) are enabled, with familiar shortcuts (`Alt+F4`, `Super+L`, `Super+E`).
 - **Laptop defaults:** touchpad tap, natural scroll, and disable-while-typing (`dwt`) are enabled.
 - **Cursor:** Posy's Cursor is configured (size `32`). For HiDPI, change both `cursor.xcursor-size` and `XCURSOR_SIZE` in `~/.config/niri/config.kdl` (e.g. `48`), then run `niri msg action load-config-file`.
 - **Noctalia GUI state:** runtime GUI overrides live in `~/.local/state/noctalia/settings.toml` (not tracked).

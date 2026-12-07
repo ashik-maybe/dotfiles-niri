@@ -287,9 +287,9 @@ hotkey-overlay {
     // skip-at-startup
 }
 
-// Ask clients to omit client-side decorations when possible (cohesive tiled look).
-// Restart apps after changing this.
-prefer-no-csd
+// Prefer app window buttons (close/minimize/maximize) for a familiar, beginner-friendly look.
+// Uncomment for a tighter tiling look (some apps may hide titlebar buttons):
+// prefer-no-csd
 
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
@@ -426,7 +426,9 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
+    Mod+E hotkey-overlay-title="Open File Manager: Luciole" { spawn "luciole"; }
     Mod+D hotkey-overlay-title="Run an Application: launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Super+L hotkey-overlay-title="Lock the Screen: noctalia" { spawn-sh "noctalia msg session lock"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: noctalia" { spawn-sh "noctalia msg session lock"; }
 
     // Noctalia shell controls (cohesive desktop).
