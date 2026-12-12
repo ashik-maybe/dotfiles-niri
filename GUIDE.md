@@ -109,5 +109,5 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - `Mod+Page_Up/Down`, `Mod+U/I`, `Mod+Ctrl+Page_Up/Down`, `Mod+Ctrl+U/I`, `Mod+WheelUp/Down` (150 ms cooldown) switch/move workspaces.
 - `Mod+Home/End` first/last workspace; `Mod+Shift+Home/End` and `Mod+Shift+1..5` move the window.
 - `Mod+Shift+V` clipboard panel, `Mod+V` notifications panel, `Mod+Shift+Slash` keybind cheatsheet, `Mod+Shift+Tab` reverse switcher.
-- `Mod+MouseMiddle` maximize-to-edges, `Mod+MouseBack/Forward` previous/next window, `Mod+TouchpadScrollUp/Down` volume.
+- `Mod+MouseMiddle` maximize-to-edges, `Mod+MouseBack/Forward` previous/next window.
 - `Mod+Shift+Return` terminal fallback, `Mod+Colon` launcher.
