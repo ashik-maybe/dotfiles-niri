@@ -41,7 +41,7 @@ layout = "full"
 app_grid = true
 default_view = "all"
 search_position = "top"
-width = 900
+width = 760
 show_settings_button = false
 show_navigation_labels = true
 category_icons_only = false
@@ -70,6 +70,13 @@ annotate = false
 
 [notification]
 position = "top_center"
+width = 380
+max_visible = 3
+offset_y = 12
+
+[osd]
+position = "top_center"
+hide_delay_ms = 1600
 
 [control_center]
 sidebar = "compact"
@@ -85,14 +92,14 @@ order = ["default"]
 
 [bar.default]
 position = "top"
-thickness = 28
+thickness = 34
 capsule = false
 radius = 0
 concave_edge_corners = false
 margin_ends = 0
 margin_edge = 0
-padding = 8
-widget_spacing = 4
+padding = 10
+widget_spacing = 8
 background_opacity = 1.0
 compositor_blur = false
 shadow = false
@@ -100,21 +107,21 @@ font_family = "Inter"
 font_scale = 1.0
 start = ["workspaces"]
 center = ["clock"]
-end = ["network", "bluetooth", "volume", "battery", "control-center", "session"]
+end = ["tray", "network", "bluetooth", "volume", "battery", "control-center", "session"]
 
 [bar.default.monitor.small-vm]
 match = "Virtual-1"
-thickness = 24
+thickness = 30
 margin_ends = 0
 font_scale = 0.9
-end = ["network", "bluetooth", "volume", "battery", "control-center"]
+end = ["tray", "network", "volume", "battery", "control-center", "session"]
 
 [bar.default.monitor.laptop]
 match = "eDP-1"
-thickness = 24
+thickness = 30
 margin_ends = 0
 font_scale = 0.9
-end = ["network", "bluetooth", "volume", "battery", "control-center"]
+end = ["tray", "network", "volume", "battery", "control-center", "session"]
 
 [bar.default.dead_zone.actions]
 left = "panel-toggle launcher"
@@ -162,6 +169,9 @@ background_opacity = 0.9
 radius = 12
 concave_edge_corners = false
 pinned = ["firefox", "luciole", "alacritty"]
+item_spacing = 8
+inactive_scale = 1.0
+inactive_opacity = 1.0
 
 [dock.monitor.small]
 match = "Virtual-1"
@@ -175,7 +185,7 @@ sync_color_scheme = true
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = ["alacritty", "btop", "umbriel", "luciole"]
+builtin_ids = ["alacritty", "btop", "umbriel", "luciole", "qt"]
 enable_community_templates = true
 community_ids = ["pywalfox", "fastfetch", "starship"]
 
