@@ -87,9 +87,14 @@ enabled = true
 delay_ms = 500
 action = "overview-open"
 
+[workspaces]
+back_and_forth = true
+empty_above = false
+
 # Ultramarine keybind shape, Umbriel syntax.
 [keybinds]
-"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod" = "overview-toggle"
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
