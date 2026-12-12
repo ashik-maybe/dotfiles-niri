@@ -107,6 +107,11 @@ empty_above = false
 "Mod+Right" = "window-focus-right"
 "Mod+Up" = "window-focus-up"
 "Mod+Down" = "window-focus-down"
+"Mod+Ctrl+Left" = "window-set-region left"
+"Mod+Ctrl+Right" = "window-set-region right"
+"Mod+Ctrl+Up" = "window-set-region top"
+"Mod+Ctrl+Down" = "window-set-region bottom"
+"Mod+Ctrl+Escape" = "window-clear-region"
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+Escape" = "session-quit"
