@@ -15,7 +15,7 @@ show_cheatsheet = false
 xwayland = true
 
 [appearance]
-prefer_no_csd = true
+prefer_no_csd = false
 border_width = 2
 corner_radius = 12
 drag_opacity = 0.75
@@ -33,12 +33,12 @@ offset_x = 2
 offset_y = 2
 
 [appearance.title_bar]
-mode = "on"
+mode = "negotiated"
 height = 30
 font = "Inter 10"
-title_align = "left"
+title_align = "center"
 button_position = "right"
-buttons = ["minimize", "maximize", "close"]
+buttons = ["close"]
 button_glyph = "hover"
 button_background = true
 button_corner_radius = -1
