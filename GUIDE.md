@@ -102,3 +102,12 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - **Resize submap**: `Mod+R` enters resize mode. `H/J/K/L` or arrows resize by `±0.02` (fine); `Shift+H/J/K/L` by `±0.1` (coarse). `Escape` or `Return` exits (resets submap).
 - **Resources / reduced motion**: blur is enabled only on the dock layer (`^noctalia-dock$`); other Noctalia layers have blur off. Window switcher uses compact style. Wallpaper and lockscreen use fade transitions. For reduced motion, set `[animation].enabled = false` (Umbriel) and `[shell.animation].enabled = false` (Noctalia).
 - **Validation**: `umbriel config validate` · `noctalia config validate`
+
+## QoL bindings
+
+- `Mod+Ctrl+Equal/Minus` volume, `XF86AudioMicMute` mic mute.
+- `Mod+Page_Up/Down`, `Mod+U/I`, `Mod+Ctrl+Page_Up/Down`, `Mod+Ctrl+U/I`, `Mod+WheelUp/Down` (150 ms cooldown) switch/move workspaces.
+- `Mod+Home/End` first/last workspace; `Mod+Shift+Home/End` and `Mod+Shift+1..5` move the window.
+- `Mod+Shift+V` clipboard panel, `Mod+V` notifications panel, `Mod+Shift+Slash` keybind cheatsheet, `Mod+Shift+Tab` reverse switcher.
+- `Mod+MouseMiddle` maximize-to-edges, `Mod+MouseBack/Forward` previous/next window, `Mod+TouchpadScrollUp/Down` volume.
+- `Mod+Shift+Return` terminal fallback, `Mod+Colon` launcher.

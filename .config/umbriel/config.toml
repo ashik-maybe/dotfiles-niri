@@ -78,6 +78,8 @@ click_method = "clickfinger"
 scroll_method = "two_finger"
 accel_profile = "flat"
 sensitivity = 0.0
+scroll_factor = 1.0
+tap_button_map = "left_right_middle"
 
 [input.touchpad.gestures.three_finger]
 up = "workspaces"
@@ -234,6 +236,36 @@ empty_above = false
 "submap[resize],Shift+J" = { action = "window-modify-height-down +0.1", repeat = false }
 "submap[resize],Escape" = "submap reset"
 "submap[resize],Return" = "submap reset"
+"Mod+Shift+Return" = { action = "spawn alacritty", repeat = false }
+"Mod+Colon" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Shift+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+Shift+Slash" = "cheatsheet-toggle"
+"Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+"Mod+Home" = "workspace-switch --index 1"
+"Mod+End" = "workspace-switch --index 9"
+"Mod+Shift+Home" = "window-move-to-workspace --index 1"
+"Mod+Shift+End" = "window-move-to-workspace --index 9"
+"Mod+Ctrl+Page_Up" = "window-move-to-workspace-previous"
+"Mod+Ctrl+Page_Down" = "window-move-to-workspace-next"
+"Mod+Ctrl+U" = "window-move-to-workspace-previous"
+"Mod+Ctrl+I" = "window-move-to-workspace-next"
+"Mod+U" = "workspace-previous"
+"Mod+I" = "workspace-next"
+"Mod+Ctrl+Equal" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"Mod+Ctrl+Minus" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"Mod+MouseMiddle" = "window-toggle-maximize-to-edges"
+"Mod+MouseBack" = "window-focus-previous"
+"Mod+MouseForward" = "window-focus-next"
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+TouchpadScrollDown" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"Mod+TouchpadScrollUp" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 
 [animation]
 enabled = true
