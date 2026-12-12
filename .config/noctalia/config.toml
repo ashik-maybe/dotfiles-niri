@@ -45,6 +45,7 @@ show_settings_button = false
 show_navigation_labels = true
 category_icons_only = false
 track_usage = false
+sort_by_usage = false
 
 [shell.window_switcher]
 style = "grid"
