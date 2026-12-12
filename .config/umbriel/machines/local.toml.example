@@ -1,0 +1,10 @@
+# Copy to local.toml (gitignored) and set per-machine outputs.
+# Keep resolutions/positions/scales out of the tracked base config.
+#
+# [output."DP-1"]
+# mode = "highest_resolution"
+# scale = 1.0
+# position = [0, 0]
+#
+# [output."HDMI-A-1"]
+# enabled = false
