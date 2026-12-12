@@ -44,7 +44,9 @@ width = 900
 show_settings_button = false
 show_navigation_labels = true
 category_icons_only = false
+# No Track Usage: don't record launcher history or boost frequently used apps.
 track_usage = false
+sort_by_usage = false
 
 [shell.window_switcher]
 style = "grid"
