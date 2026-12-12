@@ -60,6 +60,12 @@ speed = 1.0
 direction = "down"
 alpha = 0.55
 
+[notification]
+position = "top_center"
+
+[calendar]
+enabled = true
+
 [bar]
 order = ["default"]
 
@@ -91,14 +97,14 @@ match = "Virtual-1"
 thickness = 24
 margin_ends = "6%"
 font_scale = 0.9
-end = ["network", "volume", "control-center"]
+end = ["network", "bluetooth", "volume", "battery", "control-center"]
 
 [bar.default.monitor.laptop]
 match = "eDP-1"
 thickness = 24
 margin_ends = "8%"
 font_scale = 0.9
-end = ["network", "volume", "control-center"]
+end = ["network", "bluetooth", "volume", "battery", "control-center"]
 
 [widget.launcher]
 glyph = "menu-2"
@@ -115,7 +121,8 @@ enabled = true
 position = "left"
 launcher_position = "end"
 launcher_icon = "grid-dots"
-auto_hide = true
+auto_hide = false
+smart_auto_hide = true
 auto_hide_reveal_delay_ms = 250
 reserve_space = false
 icon_size = 48
