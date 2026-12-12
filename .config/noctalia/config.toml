@@ -72,11 +72,7 @@ order = ["default"]
 [bar.default]
 position = "top"
 thickness = 28
-capsule = true
-capsule_fill = "surface_container"
-capsule_opacity = 1.0
-capsule_border = "outline_variant"
-capsule_border_width = 1.0
+capsule = false
 radius = 0
 concave_edge_corners = false
 margin_ends = "12%"
@@ -88,7 +84,7 @@ compositor_blur = false
 shadow = false
 font_family = "Inter"
 font_scale = 1.0
-start = ["launcher"]
+start = ["workspaces"]
 center = ["clock"]
 end = ["network", "bluetooth", "volume", "battery", "control-center", "session"]
 
@@ -106,15 +102,28 @@ margin_ends = "8%"
 font_scale = 0.9
 end = ["network", "bluetooth", "volume", "battery", "control-center"]
 
-[widget.launcher]
-glyph = "menu-2"
-
 [widget.clock]
 format = "{:%b %-d %-I:%M %p}"
 tooltip_format = "{:%A, %B %d, %Y}"
 
 [widget.clock.actions]
 left = "panel-toggle control-center calendar"
+
+[widget.workspaces]
+style = "focus_hint"
+show_labels = false
+show_icons = true
+label_source = "id"
+hide_when_empty = false
+monitors = []
+capsule_radius = 8.0
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "surface_container"
+urgent_color = "error"
+
+[widget.workspaces.actions]
+middle = "overview-toggle"
 
 [dock]
 enabled = true
