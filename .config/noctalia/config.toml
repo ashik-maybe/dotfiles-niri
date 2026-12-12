@@ -1,26 +1,141 @@
-# Curated Noctalia baseline for niri on Fedora.
-# This file is stow-managed (repo -> ~/.config/noctalia/config.toml).
-# GUI/runtime overrides live in ~/.local/state/noctalia/settings.toml and win on conflicts.
-# Keep this minimal; tune most preferences in the Noctalia GUI.
-# After theming, sync greeter appearance: `noctalia msg greeter-sync` (if using greeter).
+# Ultramarine Noctalia stack - GNOME-inspired UX, Noctalia palette.
+# GUI-managed overrides live in ~/.local/state/noctalia/settings.toml and win.
+# Validate: noctalia config validate
+
+[accessibility]
+ui_scale = 1.0
+font_scale = 1.0
+high_contrast = false
 
 [shell]
-# UI font (vendored in dotfiles .fonts/, stowed to ~/.fonts/).
-# Run: fc-cache -f ~/.fonts
 font_family = "Inter"
+time_format = "{:%a %b %-d  %-I:%M %p}"
+date_format = "%A, %x"
+corner_radius_scale = 1.0
+button_borders = true
+input_borders = true
+popup_borders = true
+card_borders = true
+show_close_buttons = true
+umbriel_overview_type_to_launch_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+polkit_agent = true
+setup_wizard_enabled = false
+telemetry_enabled = false
+
+[shell.panel]
+transparency_mode = "solid"
+borders = true
+shadow = false
+launcher_placement = "floating"
+launcher_position = "center"
+control_center_placement = "attached"
+control_center_position = "top_right"
+session_placement = "floating"
+session_position = "center"
+clipboard_position = "center"
+
+[shell.launcher]
+layout = "full"
+app_grid = true
+default_view = "all"
+search_position = "top"
+width = 900
+show_settings_button = false
+show_navigation_labels = true
+category_icons_only = false
+track_usage = false
+
+[shell.window_switcher]
+style = "grid"
+mru = true
+
+[shell.animation]
+enabled = true
+speed = 1.0
+
+[shell.shadow]
+direction = "down"
+alpha = 0.55
+
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+thickness = 28
+capsule = false
+radius = 0
+concave_edge_corners = false
+margin_ends = "12%"
+margin_edge = 0
+padding = 8
+widget_spacing = 4
+background_opacity = 1.0
+compositor_blur = false
+shadow = false
+font_family = "Inter"
+font_scale = 1.0
+start = ["launcher"]
+center = ["clock"]
+end = ["network", "bluetooth", "volume", "battery", "control-center", "session"]
+
+[bar.default.monitor.small-vm]
+match = "Virtual-1"
+thickness = 24
+margin_ends = "6%"
+font_scale = 0.9
+end = ["network", "volume", "control-center"]
+
+[bar.default.monitor.laptop]
+match = "eDP-1"
+thickness = 24
+margin_ends = "8%"
+font_scale = 0.9
+end = ["network", "volume", "control-center"]
+
+[widget.launcher]
+glyph = "menu-2"
 
 [widget.clock]
-# 12-hour clock (GNOME-familiar, no leading zero).
-format = "{:%-I:%M %p}"
+format = "{:%a %b %-d  %-I:%M %p}"
+tooltip_format = "{:%A, %B %d, %Y}"
 
-[backdrop]
-# Low-resource mode: disabled to reduce shell/compositor work.
-# For blurred overview wallpaper (Option 1), set true and keep niri layer-rule.
-enabled = false
-# blur_intensity = 0.5
-# tint_intensity = 0.3
+[dock]
+enabled = true
+position = "left"
+launcher_position = "start"
+launcher_icon = "grid-dots"
+auto_hide = true
+auto_hide_reveal_delay_ms = 250
+reserve_space = false
+icon_size = 48
+magnification = false
+show_dots = true
+show_instance_count = false
+background_opacity = 0.9
+radius = 12
+concave_edge_corners = false
+pinned = ["firefox", "luciole", "alacritty"]
+
+[dock.monitor.small]
+match = "Virtual-1"
+enabled = true
+position = "bottom"
+icon_size = 36
+
+[theme]
+mode = "dark"
+sync_color_scheme = true
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["alacritty", "btop", "umbriel", "luciole"]
+enable_community_templates = true
+community_ids = ["pywalfox", "fastfetch", "starship"]
 
 [wallpaper]
-enabled = true
-# directory = ""        # default: XDG Pictures; set per machine in GUI
-# fill_mode = "crop"
+directory = "/usr/share/backgrounds"
+
+[backdrop]
+enabled = false
