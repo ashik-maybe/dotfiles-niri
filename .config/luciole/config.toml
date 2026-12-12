@@ -1,9 +1,22 @@
-# Curated Luciole baseline (file manager).
-# This file is stow-managed (repo -> ~/.config/luciole/config.toml).
-# GUI overrides live in ~/.config/luciole/settings.toml (wins on conflicts; not tracked).
-# Keep this minimal; tune most preferences in Luciole Settings (Ctrl+,).
+# Luciole preferences. Colors come from Noctalia's generated colors.toml.
+# Validate: luciole config validate ~/.config/luciole/config.toml
+
+schema_version = 1
 
 [browser]
+view_mode = "list"
+density = "comfortable"
+time_format = "12h"
+date_format = "friendly"
+show_sidebar = true
+show_recent = true
+show_drives = true
 show_hidden = false
-restore_last_window = true
 confirm_permanent_deletion = true
+confirm_drive_removal = true
+restore_last_window = true
+single_click_location_edit = true
+color_scheme = "auto"
+use_ssd = true
+background_opacity = 1.0
+corner_radius_scale = 1.0
