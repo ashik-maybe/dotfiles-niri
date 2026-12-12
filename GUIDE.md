@@ -92,3 +92,11 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - **GUI overrides winning**: Noctalia GUI state lives in `~/.local/state/noctalia/settings.toml` and overrides `~/.config/noctalia/config.toml`. Edit or remove the conflicting key in the state file if a base-config change appears ignored.
 - **Cursor/icons not applied**: re-run `fc-cache -f ~/.fonts` and confirm `~/.icons/Posy_Cursor/` exists; Umbriel also exports `XCURSOR_THEME`/`XCURSOR_SIZE`.
 - **Per-machine display issues**: put output mode/scale/position in `~/.config/umbriel/machines/local.toml` (not the tracked base config).
+
+## Cohesion tokens, hot corners and resize mode
+
+- **Tokens**: corner radius `12` (surfaces) / `8` (inset) / `0` (bar); spacing base `8` (`gap = 8`, bar padding/spacing aligned). Motion: `250ms` / `easeout` default with spring curves for windows/workspaces/overview/border (`spring:1,900` / `1,800` / `1,1000`); window drag physics off. Elevation is flat (no shadow); palette is Noctalia's built-in default.
+- **Hot corners**: top-left → overview (`overview-open`, 400 ms). Top-right → control center (`noctalia msg panel-toggle control-center`, 400 ms). Bottom corners disabled. Note: corners are inactive over fullscreen (`bubble`).
+- **Resize submap**: `Mod+R` enters resize mode. `H/J/K/L` or arrows resize by `±0.02` (fine); `Shift+H/J/K/L` by `±0.1` (coarse). `Escape` or `Return` exits (resets submap).
+- **Resources / reduced motion**: blur is enabled only on the dock layer (`^noctalia-dock$`); other Noctalia layers have blur off. Window switcher uses compact style. Wallpaper and lockscreen use fade transitions. For reduced motion, set `[animation].enabled = false` (Umbriel) and `[shell.animation].enabled = false` (Noctalia).
+- **Validation**: `umbriel config validate` · `noctalia config validate`
