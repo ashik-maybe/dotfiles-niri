@@ -70,6 +70,12 @@ annotate = false
 [notification]
 position = "top_center"
 
+[control_center]
+sidebar = "compact"
+sidebar_section = "compact"
+width = 700
+hidden_tabs = ["screen-time"]
+
 [calendar]
 enabled = true
 
@@ -109,6 +115,12 @@ margin_ends = 0
 font_scale = 0.9
 end = ["network", "bluetooth", "volume", "battery", "control-center"]
 
+[bar.default.dead_zone.actions]
+left = "panel-toggle launcher"
+right = "panel-toggle control-center"
+scroll_up = "workspace-next"
+scroll_down = "workspace-previous"
+
 [widget.clock]
 format = "{:%b %-d %-I:%M %p}"
 tooltip_format = "{:%A, %B %d, %Y}"
@@ -117,9 +129,8 @@ tooltip_format = "{:%A, %B %d, %Y}"
 left = "panel-toggle control-center calendar"
 
 [widget.workspaces]
-style = "focus_hint"
+style = "regular"
 show_labels = false
-show_icons = true
 label_source = "id"
 hide_when_empty = false
 monitors = []
