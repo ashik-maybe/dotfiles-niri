@@ -149,7 +149,7 @@ empty_above = false
 
 # Ultramarine keybind shape, Umbriel syntax.
 [keybinds]
-"Mod" = "overview-toggle"
+"Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
