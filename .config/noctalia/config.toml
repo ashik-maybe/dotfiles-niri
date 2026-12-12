@@ -75,7 +75,7 @@ thickness = 28
 capsule = false
 radius = 0
 concave_edge_corners = false
-margin_ends = "12%"
+margin_ends = 0
 margin_edge = 0
 padding = 8
 widget_spacing = 4
@@ -91,14 +91,14 @@ end = ["network", "bluetooth", "volume", "battery", "control-center", "session"]
 [bar.default.monitor.small-vm]
 match = "Virtual-1"
 thickness = 24
-margin_ends = "6%"
+margin_ends = 0
 font_scale = 0.9
 end = ["network", "bluetooth", "volume", "battery", "control-center"]
 
 [bar.default.monitor.laptop]
 match = "eDP-1"
 thickness = 24
-margin_ends = "8%"
+margin_ends = 0
 font_scale = 0.9
 end = ["network", "bluetooth", "volume", "battery", "control-center"]
 
