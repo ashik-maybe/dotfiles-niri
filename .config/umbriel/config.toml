@@ -181,8 +181,6 @@ empty_above = false
 "Mod+Right" = "window-set-region right"
 "Mod+Up"    = { action = "window-toggle-maximize", repeat = false }
 "Mod+Down"  = { action = "window-toggle-maximize", repeat = false }
-"Mod+Ctrl+Left" = "window-set-region left"
-"Mod+Ctrl+Right" = "window-set-region right"
 "Mod+Ctrl+Up" = "window-set-region top"
 "Mod+Ctrl+Down" = "window-set-region bottom"
 "Mod+Ctrl+Escape" = "window-clear-region"

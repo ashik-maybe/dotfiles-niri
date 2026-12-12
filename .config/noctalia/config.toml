@@ -22,6 +22,7 @@ umbriel_overview_close_on_launch_enabled = true
 polkit_agent = true
 setup_wizard_enabled = false
 telemetry_enabled = false
+avatar_path = ""
 
 [shell.panel]
 transparency_mode = "solid"
@@ -201,7 +202,7 @@ sync_color_scheme = true
 enable_builtin_templates = true
 builtin_ids = ["alacritty", "btop", "umbriel", "luciole", "qt"]
 enable_community_templates = true
-community_ids = ["pywalfox", "fastfetch", "starship"]
+community_ids = ["pywalfox", "starship"]
 
 [wallpaper]
 directory = "/usr/share/backgrounds"
