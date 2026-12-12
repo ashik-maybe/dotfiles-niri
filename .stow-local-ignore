@@ -10,9 +10,6 @@
 ^/LICENSE.*$
 ^/COPYING.*$
 
-# System-deploy template (NOT a $HOME path)
-^/system$
-
 # Editor/backup noise
 .+~
 \#.*\#

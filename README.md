@@ -1,133 +1,56 @@
-# Niri + Noctalia Dotfiles (Fedora)
+# dotfiles-niri
 
-A clean, host-agnostic dotfiles setup for a cohesive **niri** (Wayland compositor) + **Noctalia** (desktop shell) workflow on Fedora.
+Ultramarine-based Noctalia desktop stack for Fedora: **Umbriel** (compositor) + **Noctalia** (shell) + **Luciole** (file manager). GNOME-inspired UX (stacking, decorated windows, familiar keybind shape) with the Noctalia palette. This repo is managed with GNU Stow.
 
-> **New to this setup?** Start here for install, then read [`GUIDE.md`](./GUIDE.md) for keybinds, daily usage, and troubleshooting.
+## What's included
 
-## First 30 seconds
+- `.config/umbriel/config.toml` — Umbriel compositor config (stacking layout, title bars, blur/shadow, Posy cursor, keybinds, window/layer rules).
+- `.config/umbriel/machines/local.toml.example` — per-machine output template (copy to `local.toml`, gitignored).
+- `.config/noctalia/config.toml` — Noctalia shell config (bar, launcher, dock, window switcher, templates/theming). GUI-managed overrides live in `~/.local/state/noctalia/settings.toml` and win over this file.
+- `.config/luciole/config.toml` — Luciole preferences (colors come from Noctalia's generated template).
+- `.fonts/Inter/` — Inter font files (vendored).
+- `.fonts/NerdFontsSymbolsOnly/` — Nerd Font symbols-only TTFs (vendored; no fontconfig alias is configured).
+- `.icons/Posy_Cursor/` — Posy cursor theme (vendored).
 
-- `Super + Space` — open app launcher
-- `Super + E` — open files
-- `Alt + F4` — close window
-- `Super + L` — lock screen
-- `Super + Shift + /` — show keybind help
+## Install
 
-## What this includes
+1. Install packages:
 
-- **niri** config (tiling workflow, keybinds, laptop-friendly input defaults)
-- **Noctalia** baseline config (shell UI: bar/launcher/notifications/control center/lock/wallpaper/OSD)
-- **Luciole** baseline config (file manager)
-- **Fonts:** Inter (UI) + IntoneMono Nerd Font (terminal)
-- **Cursor:** Posy's Cursor (vendored)
+   ```sh
+   sudo dnf install -y umbriel luciole xdg-desktop-portal-umbriel
+   ```
 
-## Repository layout
+   (Install Noctalia per its upstream instructions for your system.)
 
-```text
-.
-├── .config/
-│   ├── niri/config.kdl
-│   ├── noctalia/config.toml
-│   └── luciole/config.toml
-├── .fonts/
-│   ├── Inter/
-│   └── IntoneMonoNerdFont/
-├── .icons/
-│   └── Posy_Cursor/
-├── GUIDE.md
-└── README.md
+2. Clone and stow:
+
+   ```sh
+   git clone git@github.com:ashik-maybe/dotfiles-niri.git ~/dotfiles-niri
+   cd ~/dotfiles-niri
+   stow -n -v .
+   stow .
+   ```
+
+3. Fonts and cursor:
+
+   ```sh
+   fc-cache -f ~/.fonts
+   gsettings set org.gnome.desktop.interface font-name 'Inter 11'
+   ```
+
+   The Posy cursor is vendored in `.icons/Posy_Cursor/` and selected by the Umbriel config (`Posy_Cursor`, size 32).
+
+## Validate
+
+```sh
+umbriel config validate
+noctalia config validate
+luciole config validate ~/.config/luciole/config.toml
 ```
-
-## 1. Install packages (Fedora)
-
-### Core
-
-```bash
-sudo dnf install -y niri noctalia xwayland-satellite xdg-desktop-portal-gtk xdg-desktop-portal-gnome stow git
-```
-
-### Terra repo (for Ghostty / Luciole)
-
-```bash
-sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
-```
-
-### Apps
-
-```bash
-sudo dnf install -y ghostty luciole-nightly
-```
-
-### Optional (recommended)
-
-```bash
-sudo dnf install -y lxqt-policykit gnome-keyring brightnessctl playerctl
-```
-
-> niri (>= 25.08) auto-integrates `xwayland-satellite`. Do not spawn it manually and do not set `DISPLAY`.
-
-## 2. Stow the dotfiles
-
-```bash
-cd ~
-git clone <YOUR_REPO_URL> dotfiles-niri
-cd dotfiles-niri
-
-mkdir -p ~/.config/niri ~/.config/noctalia ~/.config/luciole ~/Pictures/Screenshots
-stow -n -v .   # preview
-stow .         # apply
-```
-
-What gets linked into `$HOME`:
-
-- `.config/niri/config.kdl`
-- `.config/noctalia/config.toml`
-- `.config/luciole/config.toml`
-- `.fonts/Inter/`
-- `.fonts/IntoneMonoNerdFont/`
-- `.icons/Posy_Cursor/`
-
-## 3. Fonts
-
-Fonts are vendored in this repo and stowed to `~/.fonts/`.
-
-```bash
-fc-cache -f ~/.fonts
-fc-list | rg "Inter|IntoneMono"
-```
-
-- **UI font (Noctalia):** `Inter`
-- **Terminal font (Ghostty):** `IntoneMono Nerd Font` (set in Ghostty config)
-
-## 4. Verify the niri session
-
-```bash
-niri validate
-journalctl --user-unit=niri -b --no-pager | tail -n 200
-```
-
-Helpful checks:
-
-```bash
-niri msg outputs
-noctalia msg --help
-```
-
-## 5. Display manager / login
-
-Use the stock display manager provided by your Fedora install (Fedora Sway Spin ships with SDDM). Select the **Niri** session at login.
 
 ## Notes
 
-- **Host-agnostic by design:** monitor (`output`) and keyboard (`xkb`) settings are intentionally left per-machine. Use `niri msg outputs` to configure displays.
-- **Beginner-friendly defaults:** app window buttons (CSD) are enabled, with familiar shortcuts (`Alt+F4`, `Super+L`, `Super+E`).
-- **Laptop defaults:** touchpad tap, natural scroll, and disable-while-typing (`dwt`) are enabled.
-- **Cursor:** Posy's Cursor is configured (size `32`). For HiDPI, change both `cursor.xcursor-size` and `XCURSOR_SIZE` in `~/.config/niri/config.kdl` (e.g. `48`), then run `niri msg action load-config-file`.
-- **Low-resource mode:** niri animations are disabled and Noctalia backdrop is disabled by default. Re-enable in `~/.config/niri/config.kdl` (`animations`) and `~/.config/noctalia/config.toml` (`[backdrop].enabled`).
-- **Noctalia GUI state:** runtime GUI overrides live in `~/.local/state/noctalia/settings.toml` (not tracked).
-- **VMs:** virtio-gpu needs 3D acceleration (virgl) + SPICE GL, or niri may show a black screen.
-- **Updating:** `git pull && stow -R .`
-
-## Next steps
-
-- Read [`GUIDE.md`](./GUIDE.md) for keybinds, daily workflows, and troubleshooting.
-- Customize per-machine values in `~/.config/niri/config.kdl` (outputs/xkb).
+- Greeter config is untouched / not managed by this repo.
+- No caffeine toggle is configured (no bar widget, control-center shortcut, OSD override, or keybind).
+- The Noctalia palette remains its built-in default (no palette file is shipped).
+- Nerd Font symbols-only fonts are vendored, but no fontconfig alias/conf is configured for them.

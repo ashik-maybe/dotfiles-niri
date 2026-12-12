@@ -1,216 +1,94 @@
----
-title: niri + Noctalia Beginner Guide
-description: Practical guide for using this Fedora niri + Noctalia dotfiles setup.
-audience: beginner-to-advanced
----
+# Guide
 
-# niri + Noctalia Guide
+## Stack
 
-This repo sets up a cohesive desktop:
+- **Umbriel** — Wayland compositor (stacking layout, decorations, blur/shadow).
+- **Noctalia** — shell (bar, launcher, dock, control center, notifications, window switcher).
+- **Luciole** — file manager.
 
-- **niri** = Wayland compositor (windows, workspaces, keybinds)
-- **Noctalia** = shell UI (bar, launcher, notifications, control center, clipboard, lock, wallpaper, OSD, session menu)
-- **Luciole** = file manager (Noctalia ecosystem)
-- **Ghostty** = terminal (config managed elsewhere)
+UX is GNOME-inspired (stacking + decorated windows, familiar shortcuts) while keeping the Noctalia palette/look.
 
-> `Mod` means the **Super/Windows** key.
+## Config layering
 
-## 1. Quick start
+### Umbriel
 
-1. Install packages and stow the repo (see [`README.md`](./README.md)).
-2. Log into the **Niri** session from the greeter.
-3. Press `Mod+Shift+/` to open the hotkey overlay.
+- Base (tracked): `~/.config/umbriel/config.toml`
+- Optional includes (from the base): `noctalia.toml` and `machines/local.toml` (both optional).
+- Per-machine outputs: copy `.config/umbriel/machines/local.toml.example` to `~/.config/umbriel/machines/local.toml` (gitignored) and define outputs there. Keep resolutions/positions/scales out of the tracked base config.
 
-If you need a text console (TTY): `Ctrl+Alt+F3` (log in, run commands), then `Ctrl+Alt+F1`/`F2` to return to GUI (depends on system).
+Example `machines/local.toml`:
 
-## 2. Essential keybinds (this setup)
+```toml
+[output."DP-1"]
+mode = "highest_resolution"
+scale = 1.0
+position = [0, 0]
 
-### Apps / shell
+[output."HDMI-A-1"]
+enabled = false
+```
 
-| Keys | Action |
-|---|---|
-| `Mod+T` | Open terminal (Ghostty) |
-| `Mod+E` | Open file manager (Luciole) |
-| `Mod+Space` or `Mod+D` | Launcher |
-| `Mod+S` | Control Center |
-| `Mod+Alt+V` | Clipboard history |
-| `Mod+Alt+Escape` | Session menu |
-| `Mod+Shift+,` | Noctalia settings |
-| `Super+L` (or `Super+Alt+L`) | Lock screen |
-| `Alt+F4` | Close window |
-| `Mod+Shift+/` | Show keybind help overlay |
+### Noctalia
 
-### Media / hardware keys
+- Base (tracked): `~/.config/noctalia/config.toml`
+- GUI-managed state (wins over base): `~/.local/state/noctalia/settings.toml`
 
-| Keys | Action |
-|---|---|
-| Volume keys | Volume up/down/mute (Noctalia OSD) |
-| Mic mute key | Mic mute |
-| Brightness keys | Brightness up/down |
-| Media keys | Play/pause/next/previous (Noctalia/playerctl) |
+If a setting seems ignored, check the GUI state file — it takes precedence.
 
-### Screenshots (niri built-in)
+### Luciole
 
-| Keys | Action |
-|---|---|
-| `Print` | Screenshot (interactive) |
-| `Ctrl+Print` | Screenshot screen |
-| `Alt+Print` | Screenshot window |
+- Preferences: `~/.config/luciole/config.toml`
+- Colors are supplied by Noctalia's generated `colors.toml` template (not hand-edited here).
 
-Screenshots save to `~/Pictures/Screenshots/` by default.
+## Keybind quick reference
 
-## 3. Daily workflow
-
-### Launcher / apps
-- Press `Mod+Space`, type an app name, press Enter.
-
-### Wi-Fi / Bluetooth / audio / notifications
-- Press `Mod+S` for Control Center.
-- Use Noctalia panels/settings for Wi-Fi, Bluetooth, audio, notifications.
-
-### Clipboard
-- Press `Mod+Alt+V` for clipboard history.
-- CLI: `noctalia msg clipboard-text`, `noctalia msg clipboard-clear`.
-
-### Wallpaper / appearance
-- Change wallpaper/appearance in Noctalia Settings.
-- Adjust appearance in Noctalia settings as needed.
-
-### Lock / session
-- Lock: `Super+Alt+L`
-- Session menu: `Mod+Alt+Escape`
-
-## 4. Window management (niri basics)
-
-niri is a **scrollable tiling** compositor (windows are arranged in columns).
-
-### Focus / move
-
-| Keys | Action |
-|---|---|
-| `Mod+H/J/K/L` (or arrows) | Focus column/window |
-| `Mod+Ctrl+H/J/K/L` (or arrows) | Move column/window |
-| `Mod+Home` / `Mod+End` | Focus first/last column |
-| `Mod+Ctrl+Home` / `Mod+Ctrl+End` | Move column to first/last |
-
-### Workspaces
-
-| Keys | Action |
-|---|---|
-| `Mod+U` / `Mod+I` | Focus workspace down/up |
-| `Mod+Page_Down` / `Mod+Page_Up` | Focus workspace down/up |
-| `Mod+1..9` | Focus workspace by number |
-| `Mod+Ctrl+U/I` | Move column to workspace down/up |
-| `Mod+Shift+U/I` | Move workspace down/up |
-
-### Layout / windows
-
-| Keys | Action |
-|---|---|
-| `Mod+R` | Switch preset column width |
-| `Mod+F` | Maximize column |
-| `Mod+Shift+F` | Fullscreen window |
-| `Mod+V` | Toggle floating/tiling |
-| `Mod+Shift+V` | Switch focus floating/tiling |
-| `Mod+C` | Center column |
-| `Mod+W` | Toggle tabbed column display |
+| Key | Action |
+| --- | --- |
+| `Super` | Launcher (Noctalia) |
+| `Mod+O` | Overview toggle |
+| Top-left hot corner | Open overview (500 ms delay) |
+| `Alt+Tab` / `Alt+Shift+Tab` | Window switcher (hold / reverse) |
+| `Mod+Return` | Terminal (Alacritty) |
+| `Mod+E` | File manager (Luciole) |
+| `Mod+B` | Browser (Firefox) |
 | `Mod+Q` | Close window |
-| `Mod+O` | Toggle overview |
+| `Mod+F` | Toggle fullscreen |
+| `Mod+M` | Toggle maximize-to-edges |
+| `Mod+Shift+D` | Toggle dock |
+| `Mod+Left/Right/Up/Down` | Focus window by direction |
+| `Mod+1`–`Mod+5` | Switch workspace 1–5 |
+| `Mod+Escape` | Quit session |
+| Media / brightness keys | Routed to Noctalia (volume/media/brightness) |
 
-### Mouse/touchpad (laptop-friendly defaults)
-- Touchpad: `tap`, `natural-scroll`, and `dwt` (disable-while-typing) are enabled.
-- Tune per laptop in `~/.config/niri/config.kdl` under `input.touchpad` (accel, scroll method, click method, etc.).
+`Mod` is `Super` (see `mod_key` in the Umbriel config).
 
-## 5. Config files (what to edit)
+## Layout and windows
 
-### Repo-managed (stowed)
-- `~/.config/niri/config.kdl` — niri config (keybinds, input, outputs, startup, cursor)
-- `~/.config/noctalia/config.toml` — minimal Noctalia baseline
-- `~/.config/luciole/config.toml` — Luciole baseline
-- `~/.icons/Posy_Cursor/` — cursor theme (Posy's Cursor)
+- **Stacking** layout with decorated windows (title bar on, minimize/maximize/close buttons).
+- **Drop zones** enabled: dragging to edges/corners snaps/maximizes/regions (top = maximize, corners/edges = region).
+- Extent presets: 1/3, 1/2, 2/3.
+- Window rules: blur enabled globally; Noctalia app floats at a default size; picture-in-picture floats bottom-right; GNOME Text Editor uses no border/shadow/title bar.
+- Layer rules: blur for Noctalia bar/notification/dock/panel/attached-panel/osd/desktop-widget layers (with tuned alpha/optimization).
 
-### Login / display manager
-Use the stock display manager provided by your Fedora install (Fedora Sway Spin ships with SDDM). Select the **Niri** session at login.
+## Bar, launcher, dock (Noctalia)
 
-### GUI/runtime state (not in repo)
-- `~/.local/state/noctalia/settings.toml` — Noctalia GUI overrides (wins over repo config)
-- `~/.config/luciole/settings.toml` — Luciole GUI overrides
+- Top bar, solid, capsule off, Inter font, clock centered, launcher left, system widgets + control center + session right.
+- Launcher: floating, centered, full layout with app grid.
+- Dock: left, auto-hide, 48px icons, pinned `firefox`, `luciole`, `alacritty`.
+- Responsive per-monitor overrides (examples in config): `Virtual-1` (smaller bar/margins/font, dock bottom 36px, trimmed bar end widgets) and `eDP-1` (laptop-tuned bar).
 
-## 6. Common customizations
+## Templates / theming
 
-### Monitor layout (per machine)
-```bash
-niri msg outputs
-```
-Then edit the `output` block in `~/.config/niri/config.kdl`.
+- Theme mode `dark`, `sync_color_scheme = true`.
+- Built-in templates enabled: `alacritty`, `btop`, `umbriel`, `luciole`.
+- Community templates enabled: `pywalfox`, `fastfetch`, `starship`.
+- Wallpaper directory: `/usr/share/backgrounds`. Backdrop disabled.
+- Palette is Noctalia's built-in default (no palette file shipped).
 
-### Keyboard layout
-Edit `input.keyboard.xkb` in `~/.config/niri/config.kdl` (layout/variant/options).
+## Troubleshooting
 
-### Cursor size (HiDPI)
-Default is `32`. If the cursor looks small, set both values in `~/.config/niri/config.kdl`:
-
-- `cursor { xcursor-size 48; }` (or `64`)
-- `environment { XCURSOR_SIZE "48"; }`
-
-Then reload: `niri msg action load-config-file`.
-
-### Change keybinds
-Edit `binds { ... }` in `~/.config/niri/config.kdl`. Validate after changes:
-
-```bash
-niri validate
-```
-
-Reload niri config without restarting session:
-
-```bash
-niri msg action load-config-file
-```
-
-## 7. Troubleshooting
-
-### Config errors
-```bash
-niri validate
-```
-
-### niri logs
-```bash
-journalctl --user-unit=niri -b --no-pager | tail -n 200
-```
-
-### Noctalia command check
-```bash
-noctalia msg --help
-noctalia msg panel-toggle launcher
-```
-
-### "My Noctalia config change didn't apply"
-Noctalia GUI state may override repo config:
-- check `~/.local/state/noctalia/settings.toml`
-
-### Black screen in VM
-niri needs working GPU acceleration. For QEMU/libvirt virtio-gpu, enable 3D acceleration (virgl) + SPICE GL.
-
-### Login session missing
-If the Niri session is not listed, confirm `niri` is installed and reboot after package/install changes.
-
-## 8. Low-resource mode
-
-This setup defaults to low resource use:
-- niri animations: disabled (`animations { off; }` in `~/.config/niri/config.kdl`)
-- Noctalia backdrop: disabled (`[backdrop].enabled = false` in `~/.config/noctalia/config.toml`)
-
-To re-enable visuals, toggle those settings and reload:
-
-```bash
-niri msg action load-config-file
-```
-
-## 9. Advanced tips
-
-- Keep machine-specific values (outputs/xkb) local; keep repo host-agnostic.
-- Prefer Noctalia IPC (`noctalia msg ...`) for shell actions in keybinds.
-- Use `niri msg action --help` to discover available niri actions.
-- After changing dotfiles: `git pull && stow -R .`
+- **VM / no 3D acceleration**: expect poor performance or compositor issues; ensure 3D acceleration is enabled in the VM. The `Virtual-1` monitor overrides keep the bar/dock conservative for small VM displays.
+- **Config errors**: run `umbriel config validate`, `noctalia config validate`, and `luciole config validate ~/.config/luciole/config.toml`. Fix the reported file/line before restarting.
+- **GUI overrides winning**: Noctalia GUI state lives in `~/.local/state/noctalia/settings.toml` and overrides `~/.config/noctalia/config.toml`. Edit or remove the conflicting key in the state file if a base-config change appears ignored.
+- **Cursor/icons not applied**: re-run `fc-cache -f ~/.fonts` and confirm `~/.icons/Posy_Cursor/` exists; Umbriel also exports `XCURSOR_THEME`/`XCURSOR_SIZE`.
+- **Per-machine display issues**: put output mode/scale/position in `~/.config/umbriel/machines/local.toml` (not the tracked base config).
