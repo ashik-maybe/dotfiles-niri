@@ -66,7 +66,11 @@ order = ["default"]
 [bar.default]
 position = "top"
 thickness = 28
-capsule = false
+capsule = true
+capsule_fill = "surface_container"
+capsule_opacity = 1.0
+capsule_border = "outline_variant"
+capsule_border_width = 1.0
 radius = 0
 concave_edge_corners = false
 margin_ends = "12%"
@@ -109,7 +113,7 @@ left = "panel-toggle control-center calendar"
 [dock]
 enabled = true
 position = "left"
-launcher_position = "start"
+launcher_position = "end"
 launcher_icon = "grid-dots"
 auto_hide = true
 auto_hide_reveal_delay_ms = 250
