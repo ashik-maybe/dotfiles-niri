@@ -91,6 +91,8 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - **Config errors**: run `umbriel config validate`, `noctalia config validate`, and `luciole config validate ~/.config/luciole/config.toml`. Fix the reported file/line before restarting.
 - **GUI overrides winning**: Noctalia GUI state lives in `~/.local/state/noctalia/settings.toml` and overrides `~/.config/noctalia/config.toml`. Edit or remove the conflicting key in the state file if a base-config change appears ignored.
 - **Cursor/icons not applied**: re-run `fc-cache -f ~/.fonts` and confirm `~/.icons/Posy_Cursor/` exists; Umbriel also exports `XCURSOR_THEME`/`XCURSOR_SIZE`.
+- **Cursor case**: the theme directory must be named exactly `Posy_Cursor` (case-sensitive). A `Posy's-improved-cursors` folder will not match the `Posy_Cursor` setting.
+- **Recent-files warning**: a `gvfsd-recent` "recently-used.xbel" missing-file warning is expected while Luciole's `remember_recent = false` is set; it is harmless.
 - **Per-machine display issues**: put output mode/scale/position in `~/.config/umbriel/machines/local.toml` (not the tracked base config).
 
 ## Cohesion tokens, hot corners and resize mode

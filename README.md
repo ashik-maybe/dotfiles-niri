@@ -10,7 +10,7 @@ Ultramarine-based Noctalia desktop stack for Fedora: **Umbriel** (compositor) + 
 - `.config/luciole/config.toml` — Luciole preferences (colors come from Noctalia's generated template).
 - `.fonts/Inter/` — Inter font files (vendored).
 - `.fonts/NerdFontsSymbolsOnly/` — Nerd Font symbols-only TTFs (vendored; no fontconfig alias is configured).
-- `.icons/Posy_Cursor/` — Posy cursor theme (vendored).
+- `.icons/Posy_Cursor/` — Posy cursor theme (vendored; directory name is case-sensitive: `Posy_Cursor`).
 
 ## Install
 
