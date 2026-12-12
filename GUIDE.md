@@ -77,10 +77,6 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - Dock: left, auto-hide, 48px icons, pinned `firefox`, `luciole`, `alacritty`.
 - Responsive per-monitor overrides (examples in config): `Virtual-1` (smaller bar/margins/font, dock bottom 36px, trimmed bar end widgets) and `eDP-1` (laptop-tuned bar).
 
-### No Track Usage
-
-Launcher usage tracking is disabled in the base config: `~/.config/noctalia/config.toml` sets `[shell.launcher] track_usage = false` and `sort_by_usage = false`, so the launcher does not record history or boost frequently used apps. GUI-managed overrides in `~/.local/state/noctalia/settings.toml` win on conflicts (check there if tracking appears to persist). To clear already-stored history, use **Settings → Panels → Launcher → Reset Usage Data**.
-
 ## Templates / theming
 
 - Theme mode `dark`, `sync_color_scheme = true`.
