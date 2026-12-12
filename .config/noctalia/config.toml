@@ -107,21 +107,21 @@ font_family = "Inter"
 font_scale = 1.0
 start = ["workspaces"]
 center = ["clock"]
-end = ["tray", "network", "bluetooth", "volume", "battery", "control-center", "session"]
+end = ["tray", "network", "bluetooth", "volume", "battery", "control-center"]
 
 [bar.default.monitor.small-vm]
 match = "Virtual-1"
 thickness = 30
 margin_ends = 0
 font_scale = 0.9
-end = ["tray", "network", "volume", "battery", "control-center", "session"]
+end = ["tray", "network", "volume", "battery", "control-center"]
 
 [bar.default.monitor.laptop]
 match = "eDP-1"
 thickness = 30
 margin_ends = 0
 font_scale = 0.9
-end = ["tray", "network", "volume", "battery", "control-center", "session"]
+end = ["tray", "network", "volume", "battery", "control-center"]
 
 [bar.default.dead_zone.actions]
 left = "panel-toggle launcher"
@@ -177,7 +177,21 @@ inactive_opacity = 1.0
 match = "Virtual-1"
 enabled = true
 position = "bottom"
-icon_size = 36
+icon_size = 40
+item_spacing = 8
+main_axis_padding = 14
+cross_axis_padding = 8
+launcher_position = "end"
+launcher_icon = "grid-dots"
+magnification = false
+show_dots = true
+show_instance_count = false
+background_opacity = 0.9
+radius = 16
+concave_edge_corners = false
+margin_edge = 8
+margin_ends = 0
+show_running = true
 
 [theme]
 mode = "dark"
