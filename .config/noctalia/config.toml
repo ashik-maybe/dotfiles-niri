@@ -9,7 +9,7 @@ high_contrast = false
 
 [shell]
 font_family = "Inter"
-time_format = "{:%a %b %-d  %-I:%M %p}"
+time_format = "{:%b %-d %-I:%M %p}"
 date_format = "%A, %x"
 corner_radius_scale = 1.0
 button_borders = true
@@ -99,7 +99,7 @@ end = ["network", "volume", "control-center"]
 glyph = "menu-2"
 
 [widget.clock]
-format = "{:%a %b %-d  %-I:%M %p}"
+format = "{:%b %-d %-I:%M %p}"
 tooltip_format = "{:%A, %B %d, %Y}"
 
 [dock]
