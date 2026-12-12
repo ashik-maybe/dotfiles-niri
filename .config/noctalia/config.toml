@@ -49,8 +49,9 @@ track_usage = false
 sort_by_usage = false
 
 [shell.window_switcher]
-style = "grid"
+style = "compact"
 mru = true
+show_count = false
 
 [shell.animation]
 enabled = true
@@ -180,6 +181,15 @@ community_ids = ["pywalfox", "fastfetch", "starship"]
 
 [wallpaper]
 directory = "/usr/share/backgrounds"
+transition = ["fade"]
+transition_duration = 400
 
 [backdrop]
 enabled = false
+
+[lockscreen]
+transition = ["fade"]
+transition_duration = 400
+blurred_desktop = true
+blur_intensity = 0.5
+tint_intensity = 0.3
