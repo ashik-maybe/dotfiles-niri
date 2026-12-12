@@ -9,7 +9,7 @@ high_contrast = false
 
 [shell]
 font_family = "Inter"
-time_format = "{:%b %-d %-I:%M %p}"
+time_format = "{:%b %-d  %-I:%M %p}"
 date_format = "%A, %x"
 corner_radius_scale = 1.0
 button_borders = true
@@ -122,7 +122,7 @@ scroll_up = "workspace-next"
 scroll_down = "workspace-previous"
 
 [widget.clock]
-format = "{:%b %-d %-I:%M %p}"
+format = "{:%b %-d  %-I:%M %p}"
 tooltip_format = "{:%A, %B %d, %Y}"
 
 [widget.clock.actions]
@@ -136,9 +136,10 @@ hide_when_empty = false
 monitors = []
 capsule_radius = 8.0
 focused_color = "primary"
-occupied_color = "secondary"
-empty_color = "surface_container"
+occupied_color = "on_surface_variant"
+empty_color = "outline_variant"
 urgent_color = "error"
+change_color_on_hover = false
 
 [widget.workspaces.actions]
 middle = "overview-toggle"
