@@ -13,6 +13,11 @@ autostart = ["noctalia"]
 mod_key = "Super"
 show_cheatsheet = false
 xwayland = true
+focus_on_activate = true
+attach_modal_dialogs = true
+honor_restored_maximize = true
+xwayland_native_resolution = true
+xwayland_xsettings = true
 
 [appearance]
 prefer_no_csd = false
@@ -66,6 +71,12 @@ numlock_toggle = true
 tap = true
 natural_scroll = true
 disable_while_typing = true
+tap_and_drag = true
+drag_lock = "timeout"
+click_method = "clickfinger"
+scroll_method = "two_finger"
+accel_profile = "flat"
+sensitivity = 0.0
 
 [input.touchpad.gestures.three_finger]
 up = "workspaces"
@@ -79,11 +90,19 @@ down = "overview_spread"
 left = "none"
 right = "none"
 
+[input.mouse]
+accel_profile = "adaptive"
+sensitivity = 0.0
+
+[input.touch]
+enabled = true
+
 [input.focus]
 follows_mouse = "sloppy"
 hover_raises = true
-hover_raise_delay_ms = 200
+hover_raise_delay_ms = 500
 refocus_raises = false
+follows_mouse_max_scroll = 0.5
 
 [input.drag_edge_scroll]
 enabled = true
@@ -96,12 +115,17 @@ client_window_drag = true
 window_drag_toggle = "floating"
 mod_right_double_click = "maximize"
 tiled_edge_resize = true
+middle_click_paste = true
 
 [input.cursor]
 theme = "Posy_Cursor"
 size = 32
 follows_focus = false
 warp_on_open = false
+hardware_cursor = true
+hide_when_typing = false
+hide_timeout_ms = 0
+hide_on_touch = true
 
 [environment]
 XCURSOR_THEME = "Posy_Cursor"
@@ -186,6 +210,15 @@ empty_above = false
 "Alt+Print" = "spawn noctalia msg screenshot-window"
 "Shift+Print" = "spawn noctalia msg screenshot-fullscreen"
 
+[animation.windows_drag]
+physics = true
+stiffness = 36.0
+damping = 6.5
+coupling = 100.0
+pointer_response = 2.0
+max_displacement_px = 200.0
+settle_after_pause_s = 0.25
+
 [[window_rule]]
 blur = true
 
@@ -199,6 +232,10 @@ match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.app_id = "^firefox$"
+windowed_fullscreen = true
 
 [[window_rule]]
 match.app_id = "^org[.]gnome[.]TextEditor$"
