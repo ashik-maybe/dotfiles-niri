@@ -60,6 +60,13 @@ speed = 1.0
 direction = "down"
 alpha = 0.55
 
+[shell.screenshot]
+save_to_file = true
+directory = "~/Pictures/Screenshots"
+format = "png"
+copy_to_clipboard = true
+annotate = false
+
 [notification]
 position = "top_center"
 
