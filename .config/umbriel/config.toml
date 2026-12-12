@@ -67,9 +67,41 @@ tap = true
 natural_scroll = true
 disable_while_typing = true
 
+[input.touchpad.gestures.three_finger]
+up = "workspaces"
+down = "workspaces"
+left = "workspaces"
+right = "workspaces"
+
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+left = "none"
+right = "none"
+
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = true
+hover_raise_delay_ms = 200
+refocus_raises = false
+
+[input.drag_edge_scroll]
+enabled = true
+trigger_zone = 30
+delay_ms = 100
+max_speed = 1500.0
+
+[input]
+client_window_drag = true
+window_drag_toggle = "floating"
+mod_right_double_click = "maximize"
+tiled_edge_resize = true
+
 [input.cursor]
 theme = "Posy_Cursor"
 size = 32
+follows_focus = false
+warp_on_open = false
 
 [environment]
 XCURSOR_THEME = "Posy_Cursor"
