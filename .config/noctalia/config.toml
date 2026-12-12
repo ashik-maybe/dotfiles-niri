@@ -30,7 +30,8 @@ shadow = false
 launcher_placement = "floating"
 launcher_position = "center"
 control_center_placement = "attached"
-control_center_position = "top_right"
+control_center_position = "auto"
+open_near_click_control_center = true
 session_placement = "floating"
 session_position = "center"
 clipboard_position = "center"
@@ -101,6 +102,9 @@ glyph = "menu-2"
 [widget.clock]
 format = "{:%b %-d %-I:%M %p}"
 tooltip_format = "{:%A, %B %d, %Y}"
+
+[widget.clock.actions]
+left = "panel-toggle control-center calendar"
 
 [dock]
 enabled = true
