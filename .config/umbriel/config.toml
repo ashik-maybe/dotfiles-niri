@@ -51,6 +51,7 @@ button_corner_radius = -1
 [layout]
 mode = "stacking"
 extent_presets = [0.333, 0.5, 0.667]
+gap = 8
 
 [layout.stacking]
 drop_zones = true
@@ -210,8 +211,37 @@ empty_above = false
 "Alt+Print" = "spawn noctalia msg screenshot-window"
 "Shift+Print" = "spawn noctalia msg screenshot-fullscreen"
 
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeout"
+
+[animation.windows_in]
+style = "popin"
+scale = 0.96
+curve = "spring:1,900"
+
+[animation.windows_out]
+style = "popin"
+scale = 0.96
+curve = "spring:1,900"
+
+[animation.workspaces]
+style = "slide"
+curve = "spring:1,800"
+
+[animation.overview]
+curve = "spring:1,800"
+workspace_curve = "spring:1,1000"
+
+[animation.border]
+curve = "spring:1,900"
+
+[animation.dim_unfocused]
+dim = 0.1
+
 [animation.windows_drag]
-physics = true
+physics = false
 stiffness = 36.0
 damping = 6.5
 coupling = 100.0
@@ -233,6 +263,11 @@ default_position = { x = 20, y = 20, anchor = "bottom_right" }
 [[window_rule]]
 match.app_id = "^firefox$"
 windowed_fullscreen = true
+
+[[window_rule]]
+match.is_dialog = true
+default_floating = true
+title_bar_buttons = ["close"]
 
 [[window_rule]]
 match.app_id = "^org[.]gnome[.]TextEditor$"
