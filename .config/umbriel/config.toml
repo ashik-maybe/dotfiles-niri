@@ -141,8 +141,19 @@ titles = true
 
 [hot_corners.top_left]
 enabled = true
-delay_ms = 500
+delay_ms = 400
 action = "overview-open"
+
+[hot_corners.top_right]
+enabled = true
+delay_ms = 400
+action = "spawn noctalia msg panel-toggle control-center"
+
+[hot_corners.bottom_left]
+enabled = false
+
+[hot_corners.bottom_right]
+enabled = false
 
 [workspaces]
 back_and_forth = true
@@ -153,6 +164,7 @@ empty_above = false
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+R" = { action = "submap resize", repeat = false }
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
@@ -210,6 +222,20 @@ empty_above = false
 "Print" = "spawn noctalia msg screenshot-region"
 "Alt+Print" = "spawn noctalia msg screenshot-window"
 "Shift+Print" = "spawn noctalia msg screenshot-fullscreen"
+"submap[resize],H" = { action = "window-modify-width-left -0.02", repeat = false }
+"submap[resize],L" = { action = "window-modify-width-right +0.02", repeat = false }
+"submap[resize],K" = { action = "window-modify-height-up -0.02", repeat = false }
+"submap[resize],J" = { action = "window-modify-height-down +0.02", repeat = false }
+"submap[resize],Left" = { action = "window-modify-width-left -0.02", repeat = false }
+"submap[resize],Right" = { action = "window-modify-width-right +0.02", repeat = false }
+"submap[resize],Up" = { action = "window-modify-height-up -0.02", repeat = false }
+"submap[resize],Down" = { action = "window-modify-height-down +0.02", repeat = false }
+"submap[resize],Shift+H" = { action = "window-modify-width-left -0.1", repeat = false }
+"submap[resize],Shift+L" = { action = "window-modify-width-right +0.1", repeat = false }
+"submap[resize],Shift+K" = { action = "window-modify-height-up -0.1", repeat = false }
+"submap[resize],Shift+J" = { action = "window-modify-height-down +0.1", repeat = false }
+"submap[resize],Escape" = "submap reset"
+"submap[resize],Return" = "submap reset"
 
 [animation]
 enabled = true
